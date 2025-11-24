@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .results {
+            text-align: center;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .score {
+            font-size: 36px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .history {
+            margin-top: 30px;
+            border-top: 2px solid #ddd;
+            padding-top: 20px;
+        }
+        .history h3 {
+            color: #333;
+        }
+        .history-item {
+            padding: 10px;
+            background-color: #f9f9f9;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Complete!</h1>
+        <div class="results">
+            <p>Name: <strong>{{ user_name }}</strong></p>
+            <div class="score">{{ score }}/{{ total_questions }}</div>
+            <p>Percentage: <strong>{{ "%.2f"|format(percentage) }}%</strong></p>
+        </div>
+        
+        {% if history|length > 1 %}
+        <div class="history">
+            <h3>Your Previous Attempts:</h3>
+            {% for prev_score, prev_total, prev_percentage, date in history[1:] %}
+            <div class="history-item">
+                {{ prev_score }}/{{ prev_total }} ({{ "%.2f"|format(prev_percentage) }}%) - {{ date }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <center>
+            <a href="/">Take Quiz Again</a>
+        </center>
+    </div>
+</body>
+</html>
